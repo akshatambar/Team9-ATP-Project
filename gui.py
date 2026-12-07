@@ -1,5 +1,5 @@
 """
-gui.py - Graphical interface for TROPHIX (Online Food Ordering System)
+gui.py - Graphical interface for Plateful (Online Food Ordering System)
 
 This file is an add-on to the original project. It does NOT modify database.py,
 cart.py, checkout.py or main.py. It imports them and works with the same MySQL
@@ -386,7 +386,7 @@ class TrophixApp(ctk.CTk):
         SANS = pick_family(self, ["Segoe UI", "Helvetica Neue", "Inter", "DejaVu Sans", "Arial"], "Helvetica")
         SERIF = pick_family(self, ["Georgia", "Cambria", "DejaVu Serif", "Times New Roman"], "Times")
 
-        self.title("TROPHIX — Online Food Ordering")
+        self.title("Plateful — Online Food Ordering")
         self.configure(fg_color=BG)
         w, h = 1220, 790
         self.geometry(f"{w}x{h}+{max((self.winfo_screenwidth() - w) // 2, 0)}+"
@@ -440,14 +440,14 @@ class TrophixApp(ctk.CTk):
         inner = ctk.CTkFrame(left, fg_color="transparent")
         inner.place(relx=0.12, rely=0.5, anchor="w")
 
-        label(inner, "TROPHIX", 52, True, True, CREAM).pack(anchor="w")
+        label(inner, "Plateful", 52, True, True, CREAM).pack(anchor="w")
         ctk.CTkFrame(inner, width=56, height=4, fg_color=TERRA, corner_radius=2).pack(anchor="w", pady=(4, 18))
-        label(inner, "Chennai's favourite kitchens,\ndelivered warm to your door.", 20,
+        label(inner, "Good food from local kitchens,\ndelivered warm to your door.", 20,
               serif=True, color="#DCE5D8").pack(anchor="w", pady=(0, 34))
 
         cursor.execute("SELECT COUNT(*) FROM restaurants")
         n_rest = cursor.fetchone()[0]
-        for line in (f"{n_rest} handpicked restaurants",
+        for line in (f"{n_rest} restaurants to choose from",
                      "Best offer applied automatically",
                      "Pay by UPI, card or cash on delivery"):
             row = ctk.CTkFrame(inner, fg_color="transparent")
@@ -455,7 +455,7 @@ class TrophixApp(ctk.CTk):
             ctk.CTkFrame(row, width=10, height=10, corner_radius=5, fg_color=TERRA).pack(side="left", padx=(0, 14))
             label(row, line, 15, color=CREAM).pack(side="left")
 
-        label(left, "ATP Project  ·  Online Food Ordering System", 11, color="#9FB3A4").place(
+        label(left, "Online Food Ordering System", 11, color="#9FB3A4").place(
             relx=0.12, rely=0.95, anchor="sw")
 
         right = ctk.CTkFrame(self.root_frame, fg_color=BG, corner_radius=0)
@@ -508,7 +508,7 @@ class TrophixApp(ctk.CTk):
             label(form, "Create your account", 26, True, True).pack(anchor="w")
             label(form, "We'll deliver to the address you add here.", 13, color=MUTED).pack(anchor="w", pady=(2, 18))
             fields = {}
-            for key, title, ph in (("name", "Full name", "e.g. Akshat Sharma"),
+            for key, title, ph in (("name", "Full name", "e.g. Aarav Mehta"),
                                    ("mobile", "Mobile number", "10-digit mobile number"),
                                    ("address", "Delivery address", "House no., street, area")):
                 label(form, title, 12, True, color=MUTED).pack(anchor="w", pady=(8, 4))
@@ -557,7 +557,7 @@ class TrophixApp(ctk.CTk):
         bar.pack_propagate(False)
         ctk.CTkFrame(self.root_frame, fg_color=BORDER, height=1, corner_radius=0).pack(fill="x")
 
-        brand = label(bar, "TROPHIX", 24, True, True, FOREST)
+        brand = label(bar, "Plateful", 24, True, True, FOREST)
         brand.pack(side="left", padx=(36, 34))
         bind_click(brand, self.show_home)
 
@@ -1210,7 +1210,7 @@ class TrophixApp(ctk.CTk):
 def show_startup_error(title, detail):
     ctk.set_appearance_mode("light")
     win = ctk.CTk()
-    win.title("TROPHIX — cannot start")
+    win.title("Plateful — cannot start")
     win.configure(fg_color=BG)
     win.geometry("620x380")
     box = ctk.CTkFrame(win, fg_color=SURFACE, corner_radius=14, border_width=1, border_color=BORDER)
